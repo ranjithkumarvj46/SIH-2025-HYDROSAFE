@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HydroSafe - Water Safety Assistant</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="brand-mark">💧</div>
+    <p class="eyebrow">WATER AWARENESS • COMMUNITY CARE</p>
+    <h1>HydroSafe</h1>
+    <p class="subtitle">Small steps for safer water.</p>
+  </header>
+
+  <main class="container">
+    <section class="panel" id="step1">
+      <div class="step-label">STEP 1</div>
+      <h2>How does your water look?</h2>
+      <p class="muted">Choose the observation that best describes your water.</p>
+      <div class="choice-grid">
+        <button class="choice" data-observation="Clear" onclick="chooseObservation(this)">💧<span>Clear</span></button>
+        <button class="choice" data-observation="Cloudy" onclick="chooseObservation(this)">🌫️<span>Cloudy</span></button>
+        <button class="choice" data-observation="Unusual colour" onclick="chooseObservation(this)">🎨<span>Unusual colour</span></button>
+        <button class="choice" data-observation="Unusual smell" onclick="chooseObservation(this)">👃<span>Unusual smell</span></button>
+      </div>
+      <p id="observationStatus" class="status" aria-live="polite">No observation selected yet.</p>
+      <button class="primary-btn" onclick="showChecklist()">Continue</button>
+    </section>
+
+    <section class="panel hidden" id="step2">
+      <div class="step-label">STEP 2</div>
+      <h2>Water safety checklist</h2>
+      <p class="muted">Mark the checks you have completed.</p>
+      <div class="checklist">
+        <label><input type="checkbox"> The storage container is clean and covered.</label>
+        <label><input type="checkbox"> Water is collected using a clean utensil.</label>
+        <label><input type="checkbox"> The source and surrounding area are clean.</label>
+        <label><input type="checkbox"> Any local water-quality advisory has been checked.</label>
+      </div>
+      <div class="notice">
+        <strong>Important:</strong> Clear-looking water is not necessarily safe to drink. This demo cannot test water or confirm that it is potable.
+      </div>
+      <button class="primary-btn" onclick="showTip()">View safety guidance</button>
+    </section>
+
+    <section class="panel hidden" id="step3">
+      <div class="step-label">STEP 3</div>
+      <h2>Your HydroSafe guidance</h2>
+      <p class="result-line">Selected observation: <strong id="selectedObservation">—</strong></p>
+      <div class="tip-card">
+        <div class="tip-icon">🛡️</div>
+        <p id="guidanceText"></p>
+      </div>
+      <p class="muted small">If water looks, smells, or tastes unusual, avoid drinking it until it has been assessed by your local water supplier or a qualified public-health authority. Follow official local advisories.</p>
+      <button class="primary-btn" onclick="finish()">Finish</button>
+    </section>
+
+    <section class="panel hidden" id="step4">
+      <div class="success-icon">🌊</div>
+      <h2>Thank you for choosing water safety!</h2>
+      <p class="muted">Your awareness can help protect your community.</p>
+      <button class="secondary-btn" onclick="restart()">Start again</button>
+    </section>
+
+    <footer>HydroSafe • Student project prototype • Educational use only</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
